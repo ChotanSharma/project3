@@ -10,22 +10,21 @@ int main(void) {
     if (input_string == NULL) {
         return 1;
     }
+    char input[100]; // create an array to store the input string
+    int position; // declare an integer variable to store the position
+    char color; // declare a character variable to store the color
     //read input until EOF
     while(fgets(input_string, 1000000000, stdin) != NULL) {
-        //check if the input string is not empty
-        if (fgets(input_string, 1000000000, stdin) == NULL) {
-            break; // exit the loop if input string is empty
+        if (fgets(input, sizeof(input), stdin) == NULL) {
+            break; // exit the loop if fgets fails
         }
-        printf("%s", input_string); // print the input string
-
-        char input[100]; // create an array to store the input string
-        int position; // declare an integer variable to store the position
-        char color; // declare a character variable to store the color
+        
+        printf("You inserted string is:%s", input_string); // print the input string
         if (sscanf(input, "%d %c", &position, &color) == 2) {
-            //check if the color is 'r' or 'R'
-            if (color == 'r' || color == 'R') {
-                printf("%d\n", position); // print the position if color is 'r' or 'R'
-            }
+            printf("The position of the orb is: %d\n", position);
+            printf("The color of the orb is: %c\n", color);
         }
+
     }
+    free(input_string); // free the allocated memory    
 }
