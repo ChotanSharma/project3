@@ -107,11 +107,10 @@ int main(void) {
         
         printf("The new string after inserting the orb is: %s\n", new_string); // print the modified input string
         // Perform cascading deletion
-        cascading_delete(new_string, position - 1);
+        cascading_delete(new_string, position);
 
         printf("After deletion: %s\n", new_string);
         printf("%ld\n", strlen(new_string)); // print the length of the modified input string
-        free(new_string); // free the allocated memory for the new string
     }
     free(input_string); // free the allocated memory    
 }
