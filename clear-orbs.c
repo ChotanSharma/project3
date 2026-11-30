@@ -97,20 +97,21 @@ int main(void) {
             break; // exit the loop if fgets fails
         }
 
-        printf("You inserted string is:%s", input_string); // print the input string
-        if (sscanf(input, "%d %c", &position, &color) == 2) {
-            printf("The position of the orb is: %d\n", position);
-            printf("The color of the orb is: %c\n", color);
+        // printf("You inserted string is:%s", input_string); // print the input string
+         // Read position and color
+        if (sscanf(input, "%d %c", &position, &color) != 2) {
+            continue;
         }
 
         char *new_string = insert_orb(input_string, position, color); // create a new string to store the modified input string
         
-        printf("The new string after inserting the orb is: %s\n", new_string); // print the modified input string
+        //printf("The new string after inserting the orb is: %s\n", new_string); // print the modified input string
         // Perform cascading deletion
         cascading_delete(new_string, position);
 
-        printf("After deletion: %s\n", new_string);
+        //printf("After deletion: %s\n", new_string);
         printf("%ld\n", strlen(new_string)); // print the length of the modified input string
     }
-    free(input_string); // free the allocated memory    
+    free(input_string); // free the allocated memory   
+    return 0; 
 }
